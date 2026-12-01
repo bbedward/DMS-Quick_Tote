@@ -8,6 +8,7 @@ import qs.Modules.Plugins
 import qs.Services
 import QtQuick.Effects
 import QtQuick.Shapes
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -312,13 +313,13 @@ PluginComponent {
     // --- Bar Pill ---
 
     horizontalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "folder"; size: Theme.iconSize - 4; color: Theme.widgetIconColor || Theme.primary; anchors.verticalCenter: parent.verticalCenter
         }
     }
 
     verticalBarPill: Component {
-        DankIcon {
+        DIcon {
             name: "folder"; size: Theme.iconSize - 4; color: Theme.widgetIconColor || Theme.primary; anchors.horizontalCenter: parent.horizontalCenter
         }
     }
@@ -336,7 +337,7 @@ PluginComponent {
                 id: sectionHeaderComponent
                 RowLayout {
                     spacing: Theme.spacingXS
-                    DankIcon { name: sectionIcon; size: Theme.iconSize - 10; color: Theme.surfaceText }
+                    DIcon { name: sectionIcon; size: Theme.iconSize - 10; color: Theme.surfaceText }
                     StyledText { text: sectionTitle; font.pixelSize: Theme.fontSizeSmall; font.weight: Font.Bold; color: Theme.surfaceText; Layout.fillWidth: true }
                 }
             }
@@ -357,7 +358,7 @@ PluginComponent {
                         anchors.fill: parent; anchors.margins: Theme.spacingM; spacing: Theme.spacingM
                         Rectangle {
                             width: 38; height: 38; radius: height / 2; color: Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.2)
-                            DankIcon { name: "folder_shared"; size: Theme.iconSize - 2; color: Theme.primary; anchors.centerIn: parent }
+                            DIcon { name: "folder_shared"; size: Theme.iconSize - 2; color: Theme.primary; anchors.centerIn: parent }
                         }
                         Column {
                             Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter; spacing: Theme.spacingXXS
@@ -388,7 +389,7 @@ PluginComponent {
                                 }
                             }
                         }
-                        DankIcon {
+                        DIcon {
                             id: loadingSpinner
                             name: "cached"; size: Theme.iconSize - 6; color: Theme.primary; opacity: root.loading ? 0.6 : 0
                             visible: opacity > 0
@@ -537,7 +538,7 @@ PluginComponent {
                                          PathArc { x: pinBg.tlrAnim; y: 0; radiusX: pinBg.tlrAnim; radiusY: pinBg.tlrAnim; direction: PathArc.Clockwise }
                                     }
                                 }
-                                DankRipple { id: pRipG; anchors.fill: parent; cornerRadius: pinBg.tlrAnim; rippleColor: Theme.primary }
+                                DRipple { id: pRipG; anchors.fill: parent; cornerRadius: pinBg.tlrAnim; rippleColor: Theme.primary }
                                 RowLayout {
                                     anchors.fill: parent; anchors.leftMargin: Theme.spacingS; anchors.rightMargin: Theme.spacingXS; spacing: Theme.spacingM
                                     Item {
@@ -565,7 +566,7 @@ PluginComponent {
                                             visible: root.isImage(filePath)
                                         }
                                         
-                                        DankIcon { visible: !root.isImage(filePath); anchors.centerIn: parent; name: root.getIcon(filePath); size: Theme.iconSize - 12; color: hovered ? Theme.primary : Theme.surfaceVariantText; Behavior on color { ColorAnimation { duration: 150 } } }
+                                        DIcon { visible: !root.isImage(filePath); anchors.centerIn: parent; name: root.getIcon(filePath); size: Theme.iconSize - 12; color: hovered ? Theme.primary : Theme.surfaceVariantText; Behavior on color { ColorAnimation { duration: 150 } } }
                                     }
                                     StyledText {
                                              Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter
@@ -593,7 +594,7 @@ PluginComponent {
                                                  anchors.centerIn: parent
                                                  width: Theme.iconSize - 10; height: Theme.iconSize - 10
                                                  
-                                                 DankIcon {
+                                                 DIcon {
                                                      id: pushPinDot
                                                      anchors.centerIn: parent; name: "circle"
                                                      size: Theme.iconSize - 10; color: Theme.withAlpha(Theme.surfaceVariantText, 0.5)
@@ -603,7 +604,7 @@ PluginComponent {
                                                      Behavior on opacity { NumberAnimation { duration: 150 } }
                                                  }
 
-                                                 DankIcon {
+                                                 DIcon {
                                                      id: pushPinIcon
                                                      anchors.centerIn: parent; name: "push_pin"
                                                      size: Theme.iconSize - 10; color: pinBtnMaGrid.containsMouse ? Theme.surfaceText : Theme.withAlpha(Theme.surfaceVariantText, 0.7)
@@ -615,7 +616,7 @@ PluginComponent {
                                                      Behavior on opacity { NumberAnimation { duration: 150 } }
                                                  }
                                              }
-                                             DankRipple { id: pinBtnRip; anchors.fill: pinBtnBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                                             DRipple { id: pinBtnRip; anchors.fill: pinBtnBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
                                              MouseArea { 
                                                  id: pinBtnMaGrid; anchors.fill: parent; hoverEnabled: true; 
                                                  onPressed: (m) => pinBtnRip.trigger(m.x, m.y)
@@ -797,7 +798,7 @@ PluginComponent {
                                         }
                                     }
 
-                                    DankRipple { id: ssRip; anchors.fill: parent; cornerRadius: ssDelegate.tlrAnim; rippleColor: Theme.primary }
+                                    DRipple { id: ssRip; anchors.fill: parent; cornerRadius: ssDelegate.tlrAnim; rippleColor: Theme.primary }
 
                                     Item {
                                         width: 32; height: 32; anchors.top: parent.top; anchors.right: parent.right; anchors.topMargin: -6; anchors.rightMargin: -6
@@ -820,7 +821,7 @@ PluginComponent {
                                             width: Theme.iconSize - 10; height: Theme.iconSize - 10
                                             
                                             // Dot (Idle Pinned State)
-                                            DankIcon {
+                                            DIcon {
                                                 id: ssDotIcon
                                                 anchors.centerIn: parent; name: "circle"
                                                 size: Theme.iconSize - 10; color: Theme.surfaceText
@@ -831,7 +832,7 @@ PluginComponent {
                                             }
 
                                             // Pin (Hover or Pin Action)
-                                            DankIcon { 
+                                            DIcon { 
                                                 id: ssPushIcon
                                                 name: "push_pin"; size: Theme.iconSize - 10; anchors.centerIn: parent
                                                 color: root.isPinned(modelData.path) ? Theme.surfaceText : Theme.withAlpha(Theme.surfaceText, 0.8)
@@ -845,7 +846,7 @@ PluginComponent {
                                                 Behavior on color { ColorAnimation { duration: 150 } }
                                             }
                                         }
-                                        DankRipple { id: ssPinRip; anchors.fill: ssPinBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                                        DRipple { id: ssPinRip; anchors.fill: ssPinBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
                                         MouseArea { 
                                             id: ssPinMa; anchors.fill: parent; hoverEnabled: true; 
                                             onPressed: (m) => ssPinRip.trigger(m.x, m.y)
@@ -965,7 +966,7 @@ PluginComponent {
 
 
                                     }
-                                    DankRipple { id: dlRip; anchors.fill: parent; cornerRadius: dlBg.tlrAnim; rippleColor: Theme.primary }
+                                    DRipple { id: dlRip; anchors.fill: parent; cornerRadius: dlBg.tlrAnim; rippleColor: Theme.primary }
                                     RowLayout {
                                         anchors.fill: parent; anchors.leftMargin: Theme.spacingS; anchors.rightMargin: Theme.spacingXS; spacing: Theme.spacingM
                                         Item {
@@ -993,7 +994,7 @@ PluginComponent {
                                                 visible: root.isImage(modelData.path)
                                             }
                                             
-                                            DankIcon { visible: !root.isImage(modelData.path); anchors.centerIn: parent; name: root.getIcon(modelData.path); size: Theme.iconSize - 12; color: hovered ? Theme.primary : Theme.surfaceVariantText; Behavior on color { ColorAnimation { duration: 150 } } }
+                                            DIcon { visible: !root.isImage(modelData.path); anchors.centerIn: parent; name: root.getIcon(modelData.path); size: Theme.iconSize - 12; color: hovered ? Theme.primary : Theme.surfaceVariantText; Behavior on color { ColorAnimation { duration: 150 } } }
                                         }
                                         Column {
                                             Layout.fillWidth: true; Layout.alignment: Qt.AlignVCenter
@@ -1023,7 +1024,7 @@ PluginComponent {
                                                  anchors.centerIn: parent
                                                  width: Theme.iconSize - 10; height: Theme.iconSize - 10
 
-                                                 DankIcon {
+                                                 DIcon {
                                                      id: dlPushPinDot
                                                      anchors.centerIn: parent; name: "circle"
                                                      size: Theme.iconSize - 10; color: Theme.withAlpha(Theme.surfaceVariantText, 0.5)
@@ -1033,7 +1034,7 @@ PluginComponent {
                                                      Behavior on opacity { NumberAnimation { duration: 150 } }
                                                  }
 
-                                                 DankIcon {
+                                                 DIcon {
                                                      id: dlPushPinIcon
                                                      anchors.centerIn: parent; name: "push_pin"
                                                      size: Theme.iconSize - 10; color: dlPinMa.containsMouse ? Theme.surfaceText : Theme.withAlpha(Theme.surfaceVariantText, 0.7)
@@ -1044,7 +1045,7 @@ PluginComponent {
                                                      Behavior on rotation { NumberAnimation { duration: 150; easing.type: Easing.OutBack } }
                                              }
                                         }
-                                        DankRipple { id: dlPinRip; anchors.fill: dlPinBtnBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
+                                        DRipple { id: dlPinRip; anchors.fill: dlPinBtnBg; cornerRadius: Theme.cornerRadius; rippleColor: Theme.primary }
                                              MouseArea { 
                                                  id: dlPinMa; anchors.fill: parent; hoverEnabled: true; 
                                                  onPressed: (m) => dlPinRip.trigger(m.x, m.y)
